@@ -23,6 +23,7 @@ Egyszerű, többoldalas webes alkalmazás autók listázására, létrehozásár
 - Nincs build lépés vagy csomagkezelő — a böngésző közvetlenül tölti a fájlokat
 
 ## Projektstruktúra
+```
 Beadando_EDMO16/
 ├── index.html
 ├── create.html
@@ -32,6 +33,7 @@ Beadando_EDMO16/
 └── js/
     ├── api.js
     └── app.js
+```
 
 ## Backend / API
 
