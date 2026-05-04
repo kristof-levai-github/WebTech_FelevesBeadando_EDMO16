@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>Új autó felvétele</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ez a HTML kezeli az autó létrehozási / rögzítési űrlapot -->
+     
+    <!-- A Form elemei -->
+    <div class="container">
+        <h1>Új autó rögzítése</h1>
+        <form id="car-form" class="card">
+            <div class="form-group">
+                <!-- A for attribútum azt jelzi, hogy melyik input mezőhez tartozik a label -->
+                <label for="brand">Márka:</label>
+                <input type="text" id="brand" required placeholder="Pl. Toyota">
+            </div>
+
+            <div class="form-group">
+                <label for="model">Modell:</label>
+                <input type="text" id="model" required placeholder="Pl. Corolla">
+            </div>
+
+            <div class="form-group">
+                <label for="owner">Tulajdonos neve:</label>
+                <input type="text" id="owner" required placeholder="Vezetéknév Keresztnév">
+                <small>Legalább egy szóközt kell tartalmaznia!</small>
+            </div>
+
+            <div class="form-group">
+                <label for="fuelUse">Fogyasztás (L/100km):</label>
+                <input type="number" id="fuelUse" step="0.1" min="0" value="0">
+            </div>
+
+            <div class="form-group">
+                <label for="dayOfCommission">Üzembe helyezés dátuma:</label>
+                <input type="date" id="dayOfCommission" required>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="electric"> Elektromos autó
+                </label>
+            </div>
+
+            <div id="error-message" class="error" style="display:none;"></div>
+
+            <div class="actions">
+                <button type="submit" class="success-btn">Mentés</button>
+                <button type="button" class="secondary-btn" onclick="location.href='index.html'">Mégse</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- POST segítségével a szerverre írunk, így az adatok meg is maradnak -->
+
+    <!-- A CarAPI modult importálódik a js/api.js fájlból -->
+    <script type="module">
+        import { CarAPI } from './js/api.js';
+
+        const form = document.getElementById('car-form');
+        const errorDiv = document.getElementById('error-message');
+
+        // Az űrlap elküldésekor hajtódik végre a kód
+        form.onsubmit = async (e) => {
+            e.preventDefault();
+            errorDiv.style.display = 'none';
+
+            // Adatok összegyűjtése
+            const carData = {
+                brand: document.getElementById('brand').value,
+                model: document.getElementById('model').value,
+                owner: document.getElementById('owner').value,
+                fuelUse: parseFloat(document.getElementById('fuelUse').value),
+                dayOfCommission: document.getElementById('dayOfCommission').value,
+                electric: document.getElementById('electric').checked
+            };
+
+            // Üzleti logika validáció
+            if (!carData.owner.includes(' ')) {
+                showError("A névnek tartalmaznia kell legalább egy szóközt!");
+                return;
+            }
+
+            if (carData.electric && carData.fuelUse !== 0) {
+                showError("Elektromos autó fogyasztása csak 0 lehet!");
+                return;
+            }
+
+            try {
+                await CarAPI.createCar(carData);
+                window.location.href = 'index.html'; // Siker esetén vissza
+            } catch (err) {
+                showError("Hiba történt a mentés során: " + err.message);
+            }
+        };
+
+        function showError(msg) {
+            errorDiv.textContent = msg;
+            errorDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

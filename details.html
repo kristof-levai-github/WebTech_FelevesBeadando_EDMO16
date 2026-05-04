@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>Autó Adatlap - Kezelés</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ez a HTML kezeli az autó adatlapját -->
+
+    <div class="container">
+        <header style="background: none; padding: 0; margin-bottom: 20px;">
+            <a href="index.html" class="secondary-btn">Vissza a listához</a>
+        </header>
+
+        <div id="car-details" class="card">
+            <h2 style="text-align: center;">Adatok betöltése...</h2>
+        </div>
+
+        <div id="action-bar" class="actions" style="display: none; justify-content: center; margin-top: 20px;">
+            <button id="edit-btn" class="success-btn">Szerkesztés</button>
+            <button id="delete-btn" class="danger-btn">Autó törlése</button>
+        </div>
+    </div>
+
+    <!-- A CarAPI modult importálódik a js/api.js fájlból -->
+    <script type="module">
+        import { CarAPI } from './js/api.js';
+
+        // A URLSearchParams objektum segítségével lekérődik az ID paraméter
+        const params = new URLSearchParams(window.location.search);
+        const carId = params.get('id');
+
+        // Az ID alapján betöltődnek az adatok
+        async function loadDetails() {
+            if (!carId) {
+                document.getElementById('car-details').innerHTML = `<p class="error">Nincs kiválasztott autó!</p>`;
+                return;
+            }
+
+            try {
+                const car = await CarAPI.getCarById(carId);
+                const container = document.getElementById('car-details');
+                
+                // Részletes adatok megjelenítése
+                container.innerHTML = `
+                    <h1 style="margin-bottom: 20px; border-bottom: 2px solid var(--accent-color); padding-bottom: 10px;">
+                        ${car.brand} ${car.model} adatlapja
+                    </h1>
+                    <div class="details-grid">
+                        <div class="detail-item"><strong>Belső azonosító:</strong> <span>#${car.id}</span></div>
+                        <div class="detail-item"><strong>Márka:</strong> <span>${car.brand}</span></div>
+                        <div class="detail-item"><strong>Modell:</strong> <span>${car.model}</span></div>
+                        <div class="detail-item"><strong>Tulajdonos:</strong> <span>${car.owner}</span></div>
+                        <div class="detail-item"><strong>Fogyasztás:</strong> <span>${car.fuelUse} L/100km</span></div>
+                        <div class="detail-item"><strong>Üzembe helyezés:</strong> <span>${car.dayOfCommission}</span></div>
+                        <div class="detail-item"><strong>Meghajtás:</strong> <span>${car.electric ? 'Elektromos' : 'Hagyományos'}</span></div>
+                    </div>
+                `;
+                
+                // Gombok megjelenítése és funkciók hozzárendelése
+                const actionBar = document.getElementById('action-bar');
+                actionBar.style.display = 'flex';
+
+                // TÖRLÉS FUNKCIÓ
+                document.getElementById('delete-btn').onclick = async () => {
+                    if (confirm(`Biztosan törölni szeretnéd a(z) ${car.brand} ${car.model} típusú autót?`)) {
+                        try {
+                            const success = await CarAPI.deleteCar(carId);
+                            if (success) {
+                                alert("Sikeres törlés!");
+                                window.location.href = 'index.html';
+                            }
+                        } catch (err) {
+                            alert("Hiba történt a törlés során: " + err.message);
+                        }
+                    }
+                };
+
+                // SZERKESZTÉS FUNKCIÓ
+                document.getElementById('edit-btn').onclick = () => {
+                    window.location.href = `edit.html?id=${carId}`;
+                };
+
+            } catch (err) {
+                console.error(err);
+                document.getElementById('car-details').innerHTML = `
+                    <div class="error">
+                        <h3>Hiba történt!</h3>
+                        <p>${err.message}</p>
+                        <a href="index.html" style="color: white;">Vissza a főoldalra</a>
+                    </div>`;
+            }
+        }
+
+        // A loadDetails függvény betölti az adatokat az API-ból és megjeleníti az adatlapon
+        loadDetails();
+    </script>
+</body>
+</html>

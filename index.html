@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autó Kereskedés - Kezelőfelület</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Ez a HTML kezeli a főoldalt -->
+     
+    <header>
+        <div class="header-content">
+            <h1>Autó Nyilvántartás</h1>
+            <nav>
+                <button id="add-new-car-btn" class="success-btn" onclick="location.href='create.html'">+ Új autó felvétele</button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="app">
+        <section id="filter-section" class="card">
+            <input type="text" id="search-input" placeholder="Keresés márka vagy modell szerint...">
+            <select id="type-filter">
+                <option value="all">Összes típus</option>
+                <option value="electric">Elektromos</option>
+                <option value="combustion">Hagyományos</option>
+            </select>
+        </section>
+
+        <section id="list-section">
+            <div class="section-header">
+                <h2>Elérhető autók listája</h2>
+                <span id="car-count">0 db autó</span>
+            </div>
+            
+            <div id="car-list" class="grid-container">
+                <div class="loader">Adatok betöltése...</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- A footer a névhez -->
+    <footer>
+        <p>&copy; 2026 - WebTechnológiák alapjai beadandó - Lévai Kristóf Zalán</p>
+    </footer>
+
+    <!-- A app.js modul importálódik a js/app.js fájlból -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>Autó Módosítása</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Ez a HTML kezeli az autó adatainak módosítását -->
+     
+    <div class="container">
+        <h1>Autó adatainak módosítása</h1>
+        
+        <form id="car-form" class="card">
+            <div class="form-group">
+                <label for="brand">Márka:</label>
+                <input type="text" id="brand" required>
+            </div>
+
+            <div class="form-group">
+                <label for="model">Modell:</label>
+                <input type="text" id="model" required>
+            </div>
+
+            <div class="form-group">
+                <label for="owner">Tulajdonos neve:</label>
+                <input type="text" id="owner" required>
+                <small>Legalább egy szóköz kötelező!</small>
+            </div>
+
+            <div class="form-group">
+                <label for="fuelUse">Fogyasztás (L/100km):</label>
+                <input type="number" id="fuelUse" step="0.1" min="0">
+            </div>
+
+            <div class="form-group">
+                <label for="dayOfCommission">Üzembe helyezés dátuma:</label>
+                <input type="date" id="dayOfCommission" required>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="electric"> Elektromos autó
+                </label>
+            </div>
+
+            <div id="error-message" class="error" style="display:none;"></div>
+
+            <div class="actions">
+                <button type="submit" class="success-btn">Mentés</button>
+                <button type="button" class="secondary-btn" onclick="location.href='index.html'">Mégse</button>
+            </div>  
+        </form>
+    </div>
+
+    <!-- A CarAPI modul importálódik a js/api.js fájlból -->
+    <script type="module">
+        import { CarAPI } from './js/api.js';
+
+        // Lekérjük az ID paramétert a URLSearchParams objektum segítségével
+        const params = new URLSearchParams(window.location.search);
+        const carId = params.get('id');
+        const form = document.getElementById('car-form');
+        // Az errorDiv azt jelzi, hogy melyik elemhez tartozik a hiba üzenet
+        const errorDiv = document.getElementById('error-message');
+
+        // 1. Adatok betöltése
+        async function loadData() {
+            if (!carId) {
+                alert("Nincs azonosító megadva!");
+                window.location.href = 'index.html';
+                return;
+            }
+            try {
+                const car = await CarAPI.getCarById(carId);
+                document.getElementById('brand').value = car.brand;
+                document.getElementById('model').value = car.model;
+                document.getElementById('owner').value = car.owner;
+                document.getElementById('fuelUse').value = car.fuelUse;
+                document.getElementById('dayOfCommission').value = car.dayOfCommission;
+                document.getElementById('electric').checked = car.electric;
+            } catch (err) {
+                alert("Hiba az adatok betöltésekor: " + err.message);
+            }
+        }
+
+        // 2. Mentés validációval
+        form.onsubmit = async (e) => {
+            e.preventDefault();
+            errorDiv.style.display = 'none';
+
+            const updatedData = {
+                id: parseInt(carId),
+                brand: document.getElementById('brand').value,
+                model: document.getElementById('model').value,
+                owner: document.getElementById('owner').value,
+                fuelUse: parseFloat(document.getElementById('fuelUse').value),
+                dayOfCommission: document.getElementById('dayOfCommission').value,
+                electric: document.getElementById('electric').checked
+            };
+
+            // Üzleti logika ellenőrzése
+            if (!updatedData.owner.trim().includes(' ')) {
+                showError("A tulajdonos nevének tartalmaznia kell legalább egy szóközt!");
+                return;
+            }
+
+            if (updatedData.electric && updatedData.fuelUse !== 0) {
+                showError("Elektromos autó fogyasztása 0 kell, hogy legyen!");
+                return;
+            }
+
+            // Az adatokat az API-ba küldjük
+            try {
+                await CarAPI.updateCar(updatedData);
+                window.location.href = 'index.html'; // Siker esetén visszatér a főoldalra
+            } catch (err) {
+                showError("Szerver hiba: " + err.message); // Hiba esetén megjeleníti a hiba üzenetet
+            }
+        };
+
+        // A showError függvény megjeleníti a hiba üzenetet
+        function showError(msg) {
+            errorDiv.textContent = msg;
+            errorDiv.style.display = 'block';
+            errorDiv.scrollIntoView();
+        }
+
+        // A loadData függvény betölti az adatokat az API-ból és megjeleníti az űrlapon
+        loadData();
+    </script>
+</body>
+</html>

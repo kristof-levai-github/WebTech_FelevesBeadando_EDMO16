@@ -1,0 +1,270 @@
+/* Alapbeállítások */
+:root {
+  --main-color: #2c3e50;
+  /* A kék szín a gombokhoz */
+  --accent-color: #3498db;
+  /* A zöld szín a sikeres műveletekhez */
+  --success-color: #27ae60;
+  /* A sárga szín a hiba üzenetekhez */
+  --danger-color: #e74c3c;
+  --bg-color: #f8f9fa;
+  --text-color: #333;
+  /* A kártya árnyéka */
+  --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Minden elem */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Body */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+/* Header és Navigáció */
+header {
+  background-color: var(--main-color);
+  color: white;
+  padding: 1rem 0;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Elrendezés */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+}
+
+/* A grid container a kártyákhoz */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+}
+
+/* Kártya stílusok */
+.car-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border: 1px solid #eee;
+}
+
+/* A kártya hover árnyéka */
+.car-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* A kártya címe */
+.car-card h3 {
+  margin: 10px 0;
+  color: var(--main-color);
+  font-size: 1.25rem;
+}
+
+/* Adat-sorok a kártyán */
+.data-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9em;
+  padding: 4px 0;
+  border-bottom: 1px solid #f9f9f9;
+}
+
+/* A data-row strong színe */
+.data-row strong {
+  color: #7f8c8d;
+}
+
+/* Tagek (Elektromos/Hagyományos) */
+.tag {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Az elektromos és normál kocsik színe tagre*/
+.tag-electric { background: #d4edda; color: #155724; }
+.tag-normal { background: #e9ecef; color: #495057; }
+
+/* Gombok */
+.btn, .details-btn, .success-btn, .danger-btn {
+  padding: 10px 18px;
+  border-radius: 6px;
+  border: none;
+  /* A kurzor a gombra mutat */
+  cursor: pointer;
+  font-weight: 600;
+  transition: opacity 0.2s, background-color 0.2s;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* A részletek gomb színe */
+.details-btn {
+  background-color: var(--accent-color);
+  color: white;
+  margin-top: auto;
+}
+
+/* A sikeres gomb színe */
+.success-btn {
+  background-color: var(--success-color);
+  color: white;
+}
+
+/* A hiba gomb színe */
+.danger-btn {
+  background-color: var(--danger-color);
+  color: white;
+}
+
+/* A gomb hover árnyéka */
+.btn:hover, button:hover {
+  opacity: 0.9;
+}
+
+/* Űrlapok (Create/Edit oldalak) */
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+}
+
+/* A form-group a form elemekhez */
+.form-group {
+  margin-bottom: 20px;
+}
+
+/* A form-group címkéje*/
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--main-color);
+}
+
+/* A form-group inputja*/
+.form-group input:not([type="checkbox"]) {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+/* A form-group input focus árnyéka */
+.form-group input:focus {
+  border-color: var(--accent-color);
+  outline: none;
+  /* A 'ring' helyett használjunk box-shadow-t a szép kiemeléshez: */
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.25);
+}
+
+/* A hibaüzenet beállításai*/
+.error {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 12px;
+  border-radius: 6px;
+  border-left: 5px solid var(--danger-color);
+  margin: 20px 0;
+}
+
+/* A filter-section beállításai a kereséshez */
+#filter-section {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+  box-shadow: var(--card-shadow);
+  align-items: center;
+}
+
+/* A search-input beállításai a kereséshez */
+#search-input {
+  flex: 2;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+/* A type-filter beállításai a típusokhoz */
+#type-filter {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: white;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #95a5a6;
+  font-size: 0.8rem;
+}
+
+/* Reszponzivitás a skálázáshoz */
+@media (max-width: 600px) {
+  #filter-section {
+    flex-direction: column;
+  }
+  
+  .header-content {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+}
+
+.secondary-btn {
+    background-color: #95a5a6;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.3s;
+}
+
+.secondary-btn:hover {
+    background-color: #7f8c8d;
+}
